@@ -4,11 +4,14 @@ import { Button } from '@/components/ui/button';
 // component to create new trips
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { createTrip } from '@/lib/actions/create-trip';
+import { UploadButton } from '@/lib/upload-thing';
 import { cn } from '@/lib/utils';
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
+import Image from 'next/image';
 
 export default function CreateTripPage() {
   const [isPending, startTransition] = useTransition();
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
   return (
     <div className='max-w-lg mx-auto mt-10'>
       <Card className='p-6 shadow-lg'>
@@ -18,6 +21,9 @@ export default function CreateTripPage() {
             className='space-y-6'
             action={async (formData: FormData) => {
               startTransition(() => {
+                if (imageUrl) {
+                  formData.append('image', imageUrl);
+                }
                 // This will call the createTrip function
                 createTrip(formData);
               });
@@ -78,6 +84,38 @@ export default function CreateTripPage() {
                   'w-full border border-gray-300',
                   'rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500'
                 )}
+              />
+            </div>
+
+            <div>
+              <label className='block text-sm font-medium text-gray-700'>
+                Trip Image
+              </label>
+              {imageUrl && (
+                <Image
+                  src={imageUrl}
+                  alt='Trip Preview'
+                  width={800}
+                  height={384}
+                  className='w-full h-48 object-cover mb-4 rounded-md'
+                  style={{
+                    objectFit: 'cover',
+                    borderRadius: '0.375rem',
+                    marginBottom: '1rem',
+                  }}
+                  priority
+                />
+              )}
+              <UploadButton
+                endpoint='imageUploader'
+                onClientUploadComplete={(res) => {
+                  if (res && res[0].ufsUrl) {
+                    setImageUrl(res[0].ufsUrl);
+                  }
+                }}
+                onUploadError={(error: Error) => {
+                  console.error('Upload failed:', error);
+                }}
               />
             </div>
             <Button type='submit' disabled={isPending} className='w-full'>

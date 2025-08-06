@@ -18,13 +18,10 @@ export default function Navbar({ session }: { session: Session | null }) {
         </Link>
         {session ? (
           <div className='flex items-center space-x-4'>
-            <Link href={'/about'} className='text-slate-900 hover:text-sky-500'>
+            <Link href={'/trips'} className='text-slate-900 hover:text-sky-500'>
               My Trips
             </Link>
-            <Link
-              href={'/contact'}
-              className='text-slate-900 hover:text-sky-500'
-            >
+            <Link href={'/trips'} className='text-slate-900 hover:text-sky-500'>
               Globe
             </Link>
             <button

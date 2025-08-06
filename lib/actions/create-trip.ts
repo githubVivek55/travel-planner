@@ -29,6 +29,7 @@ export async function createTrip(formData: FormData) {
       title: trip.name || '',
       startDate: startDateObj,
       endDate: endDateObj,
+      imageUrl: formData.get('image')?.toString() || '',
       description: trip.description || '',
       userId: session.user.id,
     },
